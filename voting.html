@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cast Your Vote - Online Voting supporter System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🗳️ VoteSecure</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="voting.html" class="active">Vote</a></li>
+                <li><a href="results.html">Results</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="voting-section">
+            <div class="container">
+                <h2 class="page-title">Cast Your Vote</h2>
+                <p class="page-subtitle">Select your preferred candidate from the list below</p>
+
+                <div class="voting-form">
+                    <div class="form-group">
+                        <label for="voter-id">Voter ID</label>
+                        <input type="text" id="voter-id" placeholder="Enter your Voter ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="voter-name">Full Name</label>
+                        <input type="text" id="voter-name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <h3 class="candidates-title">Select Your Candidate</h3>
+                    
+                    <div class="candidates-grid">
+                        <div class="candidate-card">
+                            <input type="radio" name="candidate" id="candidate1" value="candidate1">
+                            <label for="candidate1" class="candidate-label">
+                                <div class="candidate-image">
+                                    <div class="avatar">BJP</div>
+                                </div>
+                                <div class="candidate-info">
+                                    <h4>Bharat Janta Party</h4>
+                                    <p>Independent Party</p>
+                                    <span class="candidate-id">ID: C001</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="candidate-card">
+                            <input type="radio" name="candidate" id="candidate2" value="candidate2">
+                            <label for="candidate2" class="candidate-label">
+                                <div class="candidate-image">
+                                    <div class="avatar">INC</div>
+                                </div>
+                                <div class="candidate-info">
+                                    <h4>Indian National Congress</h4>
+                                    <p>Progressive Alliance</p>
+                                    <span class="candidate-id">ID: C002</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="candidate-card">
+                            <input type="radio" name="candidate" id="candidate3" value="candidate3">
+                            <label for="candidate3" class="candidate-label">
+                                <div class="candidate-image">
+                                    <div class="avatar">NCP</div>
+                                </div>
+                                <div class="candidate-info">
+                                    <h4>Nationalist Congress Party</h4>
+                                    <p>Unity Party</p>
+                                    <span class="candidate-id">ID: C003</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="candidate-card">
+                            <input type="radio" name="candidate" id="candidate4" value="candidate4">
+                            <label for="candidate4" class="candidate-label">
+                                <div class="candidate-image">
+                                    <div class="avatar">MNS</div>
+                                </div>
+                                <div class="candidate-info">
+                                    <h4>Maharashtra Navnirman Sena</h4>
+                                    <p>Orange Party</p>
+                                    <span class="candidate-id">ID: C004</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="submitVote()">Submit Vote</button>
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+                    </div>
+
+                    <div id="vote-message" class="vote-message"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 VoteSecure. All rights reserved. | Secure Online Voting Supporter System</p>
+        </div>
+    </footer>
+
+    <script>
+        function submitVote() {
+            const voterId = document.getElementById('voter-id').value;
+            const voterName = document.getElementById('voter-name').value;
+            const selectedCandidate = document.querySelector('input[name="candidate"]:checked');
+            const messageDiv = document.getElementById('vote-message');
+
+            if (!voterId || !voterName) {
+                messageDiv.className = 'vote-message error';
+                messageDiv.textContent = 'Please fill in all required fields.';
+                return;
+            }
+
+            if (!selectedCandidate) {
+                messageDiv.className = 'vote-message error';
+                messageDiv.textContent = 'Please select a candidate.';
+                return;
+            }
+
+            messageDiv.className = 'vote-message success';
+            messageDiv.textContent = '✓ Your vote has been submitted successfully! Thank you for participating.';
+            
+            // Store vote in localStorage (for demo purposes)
+            const voteData = {
+                voterId: voterId,
+                voterName: voterName,
+                candidate: selectedCandidate.value,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('lastVote', JSON.stringify(voteData));
+        }
+
+        function resetForm() {
+            document.getElementById('voter-id').value = '';
+            document.getElementById('voter-name').value = '';
+            const selectedCandidate = document.querySelector('input[name="candidate"]:checked');
+            if (selectedCandidate) {
+                selectedCandidate.checked = false;
+            }
+            document.getElementById('vote-message').textContent = '';
+            document.getElementById('vote-message').className = 'vote-message';
+        }
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Results - Online Voting supporter System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🗳️ VoteSecure</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="voting.html">Vote</a></li>
+                <li><a href="results.html" class="active">Results</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="results-section">
+            <div class="container">
+                <h2 class="page-title">Voting Results</h2>
+                <p class="page-subtitle">Live election results and statistics</p>
+
+                <div class="results-summary">
+                    <div class="summary-card">
+                        <h3>Total Votes</h3>
+                        <p class="summary-number" id="total-votes">0</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Voter Turnout</h3>
+                        <p class="summary-number" id="turnout">0%</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Leading Candidate</h3>
+                        <p class="summary-number" id="leading">-</p>
+                    </div>
+                </div>
+
+                <div class="results-container">
+                    <h3 class="results-title">Candidate Results</h3>
+                    
+                    <div class="results-list">
+                        <div class="result-item">
+                            <div class="result-candidate">
+                                <div class="result-avatar">BJP</div>
+                                <div class="result-info">
+                                    <h4>Bharat Janta Party</h4>
+                                    <p>Independent Party | ID: C001</p>
+                                </div>
+                            </div>
+                            <div class="result-stats">
+                                <div class="result-votes">
+                                    <span class="votes-count" data-candidate="candidate1">0</span>
+                                    <span class="votes-label">votes</span>
+                                </div>
+                                <div class="result-bar-container">
+                                    <div class="result-bar" data-candidate="candidate1" style="width: 0%"></div>
+                                </div>
+                                <div class="result-percentage" data-candidate="candidate1">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-candidate">
+                                <div class="result-avatar">INC</div>
+                                <div class="result-info">
+                                    <h4>Indian National Congress</h4>
+                                    <p>Progressive Alliance | ID: C002</p>
+                                </div>
+                            </div>
+                            <div class="result-stats">
+                                <div class="result-votes">
+                                    <span class="votes-count" data-candidate="candidate2">0</span>
+                                    <span class="votes-label">votes</span>
+                                </div>
+                                <div class="result-bar-container">
+                                    <div class="result-bar" data-candidate="candidate2" style="width: 0%"></div>
+                                </div>
+                                <div class="result-percentage" data-candidate="candidate2">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-candidate">
+                                <div class="result-avatar">NCP</div>
+                                <div class="result-info">
+                                    <h4>Nationalist Congress Party</h4>
+                                    <p>Unity Party | ID: C003</p>
+                                </div>
+                            </div>
+                            <div class="result-stats">
+                                <div class="result-votes">
+                                    <span class="votes-count" data-candidate="candidate3">0</span>
+                                    <span class="votes-label">votes</span>
+                                </div>
+                                <div class="result-bar-container">
+                                    <div class="result-bar" data-candidate="candidate3" style="width: 0%"></div>
+                                </div>
+                                <div class="result-percentage" data-candidate="candidate3">0%</div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-candidate">
+                                <div class="result-avatar">MNS</div>
+                                <div class="result-info">
+                                    <h4>Maharashtra Navnirman Sena</h4>
+                                    <p>Orange Party | ID: C004</p>
+                                </div>
+                            </div>
+                            <div class="result-stats">
+                                <div class="result-votes">
+                                    <span class="votes-count" data-candidate="candidate4">0</span>
+                                    <span class="votes-label">votes</span>
+                                </div>
+                                <div class="result-bar-container">
+                                    <div class="result-bar" data-candidate="candidate4" style="width: 0%"></div>
+                                </div>
+                                <div class="result-percentage" data-candidate="candidate4">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="refresh-section">
+                    <button class="btn btn-primary" onclick="updateResults()">Refresh Results</button>
+                    <p class="last-updated">Last updated: <span id="last-updated">-</span></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 VoteSecure. All rights reserved. | Secure Online Voting System</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize vote counts from localStorage
+        function initializeVotes() {
+            if (!localStorage.getItem('voteCounts')) {
+                const initialCounts = {
+                    candidate1: 0,
+                    candidate2: 0,
+                    candidate3: 0,
+                    candidate4: 0
+                };
+                localStorage.setItem('voteCounts', JSON.stringify(initialCounts));
+            }
+        }
+
+        function updateResults() {
+            initializeVotes();
+            const voteCounts = JSON.parse(localStorage.getItem('voteCounts'));
+            const totalVotes = Object.values(voteCounts).reduce((a, b) => a + b, 0);
+            
+            // Update total votes
+            document.getElementById('total-votes').textContent = totalVotes;
+            
+            // Update turnout (assuming 1000 registered voters for demo)
+            const turnout = Math.round((totalVotes / 1000) * 100);
+            document.getElementById('turnout').textContent = turnout + '%';
+            
+            // Find leading candidate
+            const candidates = {
+                candidate1: 'Bharat Janta Party',
+                candidate2: 'Indian National Congress',
+                candidate3: 'Nationalist Congress Party',
+                candidate4: 'Maharashtra Navnirman Sena'
+            };
+            const leading = Object.keys(voteCounts).reduce((a, b) => 
+                voteCounts[a] > voteCounts[b] ? a : b
+            );
+            document.getElementById('leading').textContent = candidates[leading] || '-';
+            
+            // Update individual candidate results
+            Object.keys(voteCounts).forEach(candidate => {
+                const votes = voteCounts[candidate];
+                const percentage = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+                
+                document.querySelector(`.votes-count[data-candidate="${candidate}"]`).textContent = votes;
+                document.querySelector(`.result-bar[data-candidate="${candidate}"]`).style.width = percentage + '%';
+                document.querySelector(`.result-percentage[data-candidate="${candidate}"]`).textContent = percentage + '%';
+            });
+            
+            // Update last updated time
+            document.getElementById('last-updated').textContent = new Date().toLocaleString();
+        }
+
+        // Check for new votes from voting page
+        function checkForNewVotes() {
+            const lastVote = localStorage.getItem('lastVote');
+            if (lastVote) {
+                const voteData = JSON.parse(lastVote);
+                initializeVotes();
+                const voteCounts = JSON.parse(localStorage.getItem('voteCounts'));
+                voteCounts[voteData.candidate]++;
+                localStorage.setItem('voteCounts', JSON.stringify(voteCounts));
+                localStorage.removeItem('lastVote');
+                updateResults();
+            }
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            checkForNewVotes();
+            updateResults();
+            // Auto-refresh every 5 seconds
+            setInterval(updateResults, 5000);
+        };
+    </script>
+</body>
+</html>
+
+
